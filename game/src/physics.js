@@ -1,13 +1,8 @@
-// Groove physics: slide, spin curl, sweep straightens and carries,
-// carved grooves pull running stones onto earlier roads, elastic
-// takeouts. No grooves reproduces the plain-ice baseline.
 import { HACK, ROPE, SHEET, STONE_R, bandFriction, groovePull } from "./config.js";
-
 export function makeStone(team, x, y) {
   return { team, x, y, vx: 0, vy: 0, spin: 0, moving: false, out: false, trail: [], snowed: false };
 }
 export function speed(s) { return Math.hypot(s.vx, s.vy); }
-
 export function stepStone(s, dt, sweeping, grooves = []) {
   if (!s.moving) return;
   const sp = speed(s);
@@ -27,11 +22,8 @@ export function stepStone(s, dt, sweeping, grooves = []) {
     s.out = true; s.moving = false;
   }
 }
-
 export function collideStones(stones) {
   let hits = 0;
-  // Roped pairs: past ROPE length the rope drags the partner and
-  // brakes the thrower. Irreversible: pairs never untie.
   for (const a of stones) for (const c of stones) {
     if (a === c || a.out || c.out || a.pair == null || a.pair !== c.pair) continue;
     const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy);
@@ -61,7 +53,6 @@ export function collideStones(stones) {
   }
   return hits;
 }
-
 export function simulateThrow(angle, power, spin, stones, sweeping, grooves = []) {
   const s = makeStone(0, HACK.x, HACK.y);
   s.vx = Math.cos(angle) * power; s.vy = Math.sin(angle) * power;

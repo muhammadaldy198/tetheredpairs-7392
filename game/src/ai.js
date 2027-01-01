@@ -1,9 +1,6 @@
-// The opposing skip plans draw/guard/takeout/thread by simulating
-// lines on the carved ice, grooves included.
 import { HACK, HOUSE } from "./config.js";
 import { simulateThrow } from "./physics.js";
 import { distToButton, inHouse, scoreEnd } from "./rules.js";
-
 function bestLine(target, stones, powerRange, grooves) {
   let best = null;
   for (let da = -0.24; da <= 0.24; da += 0.005) {
@@ -19,7 +16,6 @@ function bestLine(target, stones, powerRange, grooves) {
   }
   return best;
 }
-
 export function planAiShot(state, skip, rand) {
   const stones = state.stones.filter((s) => !s.out);
   const result = scoreEnd(stones);

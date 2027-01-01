@@ -1,14 +1,9 @@
-// Top-down arena render: pebbled ice, glossy house, both brushes
-// carved grooves guiding the moving stone, groove meter, end strip,
-// end / hammer / score in every frame.
 import { W, H, TEAMS, HOUSE, HACK, HOUSE_R, STONE_R, SHEET, HOG_X, CALLS, ENDS } from "./config.js";
 import { distToButton, inHouse } from "./rules.js";
-
 function drawSheet(ctx) {
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, "#1b2f4a"); bg.addColorStop(0.5, "#0e1c30"); bg.addColorStop(1, "#081120");
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  // arena crowd, two banks
   for (let i = 0; i < 340; i++) {
     const x = (i * 97) % W, bank = i % 2;
     const y = bank ? 618 + (i * 53) % 62 : 112 + (i * 41) % 62;
@@ -17,7 +12,6 @@ function drawSheet(ctx) {
     ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 7); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  // boards + ice
   ctx.fillStyle = "#5b7d99";
   ctx.beginPath(); ctx.roundRect(SHEET.x0 - 16, 400 - SHEET.half - 16,
     SHEET.x1 - SHEET.x0 + 32, SHEET.half * 2 + 32, 28); ctx.fill();
@@ -28,7 +22,6 @@ function drawSheet(ctx) {
     SHEET.x1 - SHEET.x0, SHEET.half * 2, 20); ctx.fill();
   ctx.save();
   ctx.beginPath(); ctx.roundRect(SHEET.x0, 400 - SHEET.half, SHEET.x1 - SHEET.x0, SHEET.half * 2, 20); ctx.clip();
-  // pebble texture + skate scratches
   ctx.fillStyle = "rgba(120,170,205,0.35)";
   for (let i = 0; i < 420; i++) {
     ctx.beginPath(); ctx.arc(SHEET.x0 + (i * 61) % (SHEET.x1 - SHEET.x0),
@@ -184,7 +177,6 @@ export function drawGame(ctx, state) {
   ctx.fillStyle = TEAMS[1].color; ctx.fillText(`AZURE ${state.score[1]}`, 1000, 52);
   ctx.fillStyle = "#eaf6fb"; ctx.font = "bold 18px system-ui";
   ctx.fillText(`stones left  ●${state.left[0]}  ●${state.left[1]}   call: ${state.call}`, 724, 84);
-  // end strip
   ctx.font = "bold 15px system-ui";
   for (let e = 1; e <= ENDS; e++) {
     ctx.fillStyle = e === state.end ? "#ffd23f" : "rgba(234,246,251,0.55)";

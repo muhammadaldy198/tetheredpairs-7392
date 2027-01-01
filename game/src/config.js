@@ -1,6 +1,3 @@
-// TETHERED PAIRS — stones are thrown in roped pairs: drag your
-// partner into the house, or the rope drags you out. The rope
-// never breaks and never unties.
 export const W = 1280, H = 800;
 export const ENDS = 8, STONES_PER_TEAM = 8;
 export const TEAMS = [
@@ -18,16 +15,12 @@ export const HOUSE = { x: 1045, y: 400 };
 export const HOUSE_R = 112, STONE_R = 17;
 export const SHEET = { x0: 110, x1: 1175, half: 205 };
 export const HOG_X = 400;
-// Sweep friction 88 (carry), plain ice 108;
-// grooves carved by earlier stones pull later stones onto their road.
 export const GROOVE = { pull: 0, radius: 44, carveEvery: 14 };
 export const ROPE = 220;
 export function bandFriction(x, y, sweeping) {
   return sweeping ? 88 : 108;
 }
 export function groovePull(stone, grooves) {
-  // Carved tracks attract a running stone: nearest groove point
-  // within radius pulls it onto the road earlier stones paved.
   let best = null, bestD = GROOVE.radius;
   for (const g of grooves || []) for (const pt of g) {
     const d = Math.hypot(pt.x - stone.x, pt.y - stone.y);

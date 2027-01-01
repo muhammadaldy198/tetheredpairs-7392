@@ -1,17 +1,13 @@
-// Game flow: groove ends — stones carve roads later stones follow,
-// hammer changes hands, forecast includes the carved grooves.
 import { W, H, HACK, HOUSE, CALLS, AI_SKIPS, STONES_PER_TEAM, ENDS } from "./config.js";
 import { makeStone, stepStone, collideStones, simulateThrow } from "./physics.js";
 import { hogViolation, scoreEnd, shotAchieved, nextHammer } from "./rules.js";
 import { planAiShot } from "./ai.js";
 import { drawGame } from "./render.js";
 import { playClick, playRelease, playSweep, playBell, playCheer } from "./audio.js";
-
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 let seed = 20261229;
 const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
-
 const state = {
   stones: [], end: 7, hammer: 0, score: [5, 4], left: [8, 8],
   turn: 0, thrown: 0, phase: "aim", call: "THREAD",
@@ -34,8 +30,6 @@ function throwStone(team, angle, power, spin, call) {
     : `${AI_SKIPS[2].name} calls ${call}…`);
 }
 function carveGroove(stone) {
-  // The ice remembers: a finished stone's path becomes a groove
-  // later stones follow, for the rest of the match.
   const pts = stone.trail.filter((_, i) => i % 6 === 0).map((pt) => ({ x: pt.x, y: pt.y }));
   if (pts.length > 8) state.grooves.push(pts);
   if (state.grooves.length > 24) state.grooves.shift();
@@ -137,7 +131,6 @@ function demoScene(kind) {
 }
 const shot = new URLSearchParams(location.search).get("shot");
 if (shot) demoScene(shot); else resetMatch();
-
 let mouse = { x: 700, y: 340, down: false };
 canvas.addEventListener("mousemove", (e) => {
   const r = canvas.getBoundingClientRect();
@@ -168,7 +161,6 @@ addEventListener("keyup", (e) => { if (e.key.toLowerCase() === "s") state.sweepi
 canvas.addEventListener("wheel", (e) => {
   state.power01 = Math.min(1, Math.max(0.15, state.power01 - Math.sign(e.deltaY) * 0.03));
 }, { passive: true });
-
 let last = performance.now(), sweepSound = 0;
 function frame(now) {
   const dt = Math.min(0.033, (now - last) / 1000); last = now;
