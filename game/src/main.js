@@ -79,16 +79,6 @@ function resetMatch() {
   state.turn = 1; state.phase = "aim"; state.aiTimer = 0.9;
   banner("END 1 — AZURE throws first, CRIMSON holds the hammer");
 }
-function demoGrooves() {
-  const roads = [];
-  for (const off of [-70, 0, 64]) {
-    const g = [];
-    for (let x = 260; x <= 1045; x += 18)
-      g.push({ x, y: 400 + off * Math.sin((x - 260) / 785 * Math.PI * 0.72) * (1 - (x - 260) / 1100) });
-    roads.push(g);
-  }
-  return roads;
-}
 function demoScene(kind) {
   state.grooves = [];
   const teamCount = [0, 0]; const put = (team, x, y) => { const s = makeStone(team, x, y); s.id = state.idSeq++; s.pair = team * 10 + Math.floor(teamCount[team]++ / 2); s.rope = 130; state.stones.push(s); return s; };
