@@ -30,4 +30,3 @@ export function groovePull(stone, grooves) {
   const k = GROOVE.pull * (1 - bestD / GROOVE.radius);
   return { ax: (best.x - stone.x) / bestD * k, ay: (best.y - stone.y) / bestD * k, depth: 1 - bestD / GROOVE.radius };
 }
-export function inSnow() { return false; }
