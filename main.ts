@@ -15,4 +15,4 @@ const dossier = buildDossier(root, {
   screenshots: { max: 4, max_bytes: 256 * 1024 },
 });
 writeFileSync(join(out, "dossier.json"), dossier);
-console.log(`ice-remembers: game + screenshots copied, dossier ${dossier.length} bytes`);
+console.log(`tethered-pairs: game + screenshots copied, dossier ${dossier.length} bytes`);
