@@ -36,7 +36,7 @@ export function collideStones(stones) {
     if (a === c || a.out || c.out || a.pair == null || a.pair !== c.pair) continue;
     const dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy);
     const rope = a.rope || ROPE;
-    if (d > rope) { const k = (d - rope) / d * 0.08;
+    if (d > rope) { const anchor = Math.hypot(c.x - 1045, c.y - 400) < 112 ? 0.35 : 1; const k = (d - rope) / d * 0.08 * anchor;
       a.x += dx * k; a.y += dy * k; c.x -= dx * k; c.y -= dy * k;
       a.vx *= 0.985; a.vy *= 0.985; c.moving = true; }
   }
